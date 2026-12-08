@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- BepInEx 5 plugin: seed.txt / seedOut.txt for Spirit Island. No game file is modified.
+       Build:  dotnet build -c Release            (game elsewhere: add -p:GameDir="D:\Games\Spirit Island")
+       Output: bin\Release\SIPlugin.dll -->
+  <PropertyGroup>
+    <AssemblyName>SIPlugin</AssemblyName>
+    <RootNamespace>SIPlugin</RootNamespace>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RestoreAdditionalProjectSources>https://nuget.bepinex.dev/v3/index.json</RestoreAdditionalProjectSources>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Spirit Island</GameDir>
+    <Managed>$(GameDir)\SpiritIsland_Data\Managed</Managed>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BepInEx.dll + 0Harmony.dll (HarmonyX) come with BepInEx itself, so they are not copied. -->
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Compile-time references to the player's own game install; nothing from them ends up in SIPlugin.dll. -->
+    <Reference Include="SpiritIslandEngine"><HintPath>$(Managed)\SpiritIslandEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="EngineCommon"><HintPath>$(Managed)\EngineCommon.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(Managed)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
